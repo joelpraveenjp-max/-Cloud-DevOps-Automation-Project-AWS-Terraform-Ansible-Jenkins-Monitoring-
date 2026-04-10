@@ -1,4 +1,4 @@
-![87fdbf0e-b2c7-4bb2-ae8b-823f9ccdb426](https://github.com/user-attachments/assets/1b04291d-3b83-44e1-a0cf-9069994e4a98)# -Cloud-DevOps-Automation-Project-AWS-Terraform-Ansible-Jenkins-Monitoring-
+
 End-to-end DevOps pipeline on AWS using Terraform, Ansible, Jenkins, Docker, Prometheus, and Grafana to automate infrastructure provisioning, CI/CD deployment, and real-time monitoring of a Flask application.
 
 
