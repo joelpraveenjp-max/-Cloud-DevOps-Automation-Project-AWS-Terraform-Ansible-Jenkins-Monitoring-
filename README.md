@@ -43,6 +43,9 @@ vi hosts.ini
 # Run playbooks
 ansible-playbook -i hosts.ini install_jenkins.yml --private-key=connect.pem
 ansible-playbook -i hosts.ini install_monitoring.yml --private-key=connect.pem
+
+![b4361a41-0869-4e82-acc3-235892dcae6d](https://github.com/user-attachments/assets/6022378d-854b-4721-ad09-d5f816a44d11)
+
 ⚙️ Step 3: Jenkins + Docker (CI/CD Pipeline)
 
 Connect Jenkins with GitHub repo and deploy app.
@@ -67,6 +70,11 @@ docker images
 App runs on:
 
 http://<EC2-PUBLIC-IP>:5000
+
+![1c9507f2-b930-4976-9903-ada58bb2364e](https://github.com/user-attachments/assets/e5f20364-6156-4660-b911-3d1aea5af6d3)
+![8bb1c686-360d-4448-8cf2-3af1e03564b6](https://github.com/user-attachments/assets/8ec45f5f-7479-4e9b-99d5-951e3bf39a0d)
+![b39797af-319f-404e-941e-2809408bba5d](https://github.com/user-attachments/assets/302b8636-bd48-4441-8857-eedbc8f92dce)
+
 ⚙️ Step 4: Prometheus (Monitoring Setup)
 # Run Prometheus
 ./prometheus --config.file=prometheus.yml
@@ -79,11 +87,18 @@ Add Jenkins target in prometheus.yml:
 - job_name: "jenkins"
   static_configs:
     - targets: ["<JENKINS-IP>:8080"]
+
+
+ ![05db4bad-2727-46ca-aded-c41d724f0f88](https://github.com/user-attachments/assets/93913936-4b87-477b-88a8-b9ddaf2125eb)
+
 ⚙️ Step 5: Grafana (Visualization)
 # Install Grafana
 sudo apt install -y grafana
 sudo systemctl start grafana-server
 sudo systemctl enable grafana-server
+
+![193ca13f-b5c5-4951-84ec-546b1c2df81f](https://github.com/user-attachments/assets/b0126e28-6e90-42e8-a4d2-f577787d94e7)
+
 
 Access:
 
