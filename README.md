@@ -1,2 +1,118 @@
-# -Cloud-DevOps-Automation-Project-AWS-Terraform-Ansible-Jenkins-Monitoring-
+![87fdbf0e-b2c7-4bb2-ae8b-823f9ccdb426](https://github.com/user-attachments/assets/1b04291d-3b83-44e1-a0cf-9069994e4a98)# -Cloud-DevOps-Automation-Project-AWS-Terraform-Ansible-Jenkins-Monitoring-
 End-to-end DevOps pipeline on AWS using Terraform, Ansible, Jenkins, Docker, Prometheus, and Grafana to automate infrastructure provisioning, CI/CD deployment, and real-time monitoring of a Flask application.
+
+
+
+
+📦 AWS DevOps Automation Project
+🚀 Terraform + Ansible + Jenkins + Docker + Prometheus + Grafana
+📌 Overview
+
+End-to-end DevOps pipeline on AWS:
+
+👉 Terraform → Ansible → Jenkins → Docker → Flask App → Prometheus → Grafana
+
+⚙️ Step 1: Terraform (Infrastructure Setup)
+
+Provision VPC, subnet, gateway, and 3 EC2 instances.
+
+# Install Terraform
+sudo apt update
+sudo apt install terraform -y
+
+# Initialize & apply
+terraform init
+terraform plan
+terraform apply -auto-approve
+<img width="1600" height="900" alt="image" src="https://github.com/user-attachments/assets/34ae3cf5-bf0f-48bf-9b56-6cad83856aa5" />
+
+
+
+
+⚙️ Step 2: Ansible (Configuration Management)
+
+Setup Ansible control node and install services.
+
+# Install Ansible
+sudo apt update
+sudo apt install ansible -y
+
+# Inventory file
+vi hosts.ini
+
+# Run playbooks
+ansible-playbook -i hosts.ini install_jenkins.yml --private-key=connect.pem
+ansible-playbook -i hosts.ini install_monitoring.yml --private-key=connect.pem
+⚙️ Step 3: Jenkins + Docker (CI/CD Pipeline)
+
+Connect Jenkins with GitHub repo and deploy app.
+
+👉 Repo:
+https://github.com/joelpraveenjp-max/Repository-name-two-tier-flask-app.git
+
+Jenkins Pipeline Steps:
+Pull code from GitHub
+Build Docker image
+Run container
+# Install Docker
+sudo apt update
+sudo apt install docker.io -y
+sudo systemctl start docker
+sudo usermod -aG docker ubuntu
+
+# Verify containers
+docker ps
+docker images
+
+App runs on:
+
+http://<EC2-PUBLIC-IP>:5000
+⚙️ Step 4: Prometheus (Monitoring Setup)
+# Run Prometheus
+./prometheus --config.file=prometheus.yml
+
+# Check targets
+http://<PROMETHEUS-IP>:9090/targets
+
+Add Jenkins target in prometheus.yml:
+
+- job_name: "jenkins"
+  static_configs:
+    - targets: ["<JENKINS-IP>:8080"]
+⚙️ Step 5: Grafana (Visualization)
+# Install Grafana
+sudo apt install -y grafana
+sudo systemctl start grafana-server
+sudo systemctl enable grafana-server
+
+Access:
+
+http://<GRAFANA-IP>:3000
+Add Prometheus as Data Source
+Create dashboards
+📁 Project Structure
+cloud-devops-project/
+├── terraform/
+├── ansible/
+├── jenkins/
+├── README.md
+🔁 Workflow
+GitHub → Jenkins → Docker → Deploy → Monitor
+🛠️ Tools
+AWS EC2
+Terraform
+Ansible
+Jenkins
+Docker
+Prometheus
+Grafana
+🎯 Result
+
+✔ Infrastructure automated
+✔ CI/CD pipeline working
+✔ Docker deployment successful
+✔ Monitoring enabled
+
+👤 Author
+
+Joel Praveen
